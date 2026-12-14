@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Flowchart – KKA Kelas X SMK</title>
+<meta name="claude:search" content="Kuis pilihan ganda interaktif tentang flowchart untuk mata pelajaran Koding dan Kecerdasan Artifisial kelas X SMK. Siswa menjawab 10 soal satu per satu, melihat benar atau salah beserta penjelasan, lalu mendapat skor dan bisa mengulang. Tampilan pastel cerah untuk HP.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#fdf6ff; --card:#ffffff; --ink:#3b3354; --muted:#7a7396;
+  --lilac:#e6dcff; --mint:#d4f5e4; --mint-d:#2f8f64; --peach:#ffe3d6; --peach-d:#c4553a;
+  --sky:#d9ecff; --sky-d:#3a78c4; --lemon:#fff5c9; --accent:#8b6fe0;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;min-height:100%}
+body{background:linear-gradient(160deg,#fdf6ff 0%,#e9f4ff 55%,#e8fbf1 100%) fixed;color:var(--ink);
+  font-family:"Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 32px}
+.card{background:var(--card);border-radius:26px;padding:22px 18px;box-shadow:0 8px 28px rgba(139,111,224,.14);border:2px solid var(--lilac)}
+h1{font-size:1.55rem;line-height:1.25;margin:10px 0 8px}
+h2{font-size:1.15rem;line-height:1.4;margin:0 0 14px}
+p{margin:0 0 12px}
+.muted{color:var(--muted);font-size:.95rem}
+.goal{background:var(--lemon);border-radius:18px;padding:12px 14px;font-size:.95rem;margin:14px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{background:var(--sky);color:var(--sky-d);border-radius:999px;padding:5px 12px;font-size:.88rem;font-weight:700}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:15px 18px;font:inherit;font-weight:800;
+  background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 5px 0 #6b52c0;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #6b52c0}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid #ffb86b;outline-offset:3px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.count{font-weight:800;color:var(--accent);white-space:nowrap;font-size:.95rem}
+.bar{flex:1;height:12px;background:var(--lilac);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b9a2ff,#8fd9b6);border-radius:99px;transition:width .35s}
+.shape{display:flex;justify-content:center;margin:0 0 14px}
+.flow{background:#f7f3ff;border:2px dashed #cdbff5;border-radius:18px;padding:12px 14px;margin:0 0 16px;font-size:.95rem}
+.flow div{background:#fff;border-radius:10px;padding:6px 10px;border:1.5px solid var(--lilac)}
+.flow .ar{background:none;border:0;text-align:center;padding:0;color:var(--accent);font-weight:800;line-height:1.1}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;font:inherit;color:var(--ink);
+  background:#fbf9ff;border:2px solid var(--lilac);border-radius:16px;padding:12px 14px;cursor:pointer;transition:background .15s,border-color .15s}
+.opt:active{background:var(--lilac)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.opt[disabled]{cursor:default}
+.opt.ok{background:var(--mint);border-color:var(--mint-d)}
+.opt.ok .k{background:var(--mint-d);color:#fff}
+.opt.no{background:var(--peach);border-color:var(--peach-d)}
+.opt.no .k{background:var(--peach-d);color:#fff}
+.fb{margin-top:16px;border-radius:18px;padding:14px;animation:pop .25s ease-out}
+.fb.ok{background:var(--mint);color:#1f5e41}
+.fb.no{background:var(--peach);color:#8a3a26}
+.fb b{display:block;font-size:1.05rem;margin-bottom:4px}
+.fb+.btn{margin-top:14px}
+.score{text-align:center}
+.big{font-size:3.4rem;font-weight:900;color:var(--accent);line-height:1.1;margin:8px 0}
+.stars{font-size:1.8rem;letter-spacing:4px;margin-bottom:6px}
+.score .btn{margin-top:18px}
+[hidden]{display:none!important}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section id="start" class="card">
+  <svg viewBox="0 0 220 54" width="170" role="img" aria-label="Simbol flowchart" style="display:block">
+    <rect x="2" y="12" width="52" height="30" rx="15" fill="#d4f5e4" stroke="#2f8f64" stroke-width="2.5"/>
+    <rect x="76" y="12" width="52" height="30" rx="5" fill="#d9ecff" stroke="#3a78c4" stroke-width="2.5"/>
+    <path d="M178 4 L212 27 L178 50 L144 27Z" fill="#ffe3d6" stroke="#c4553a" stroke-width="2.5"/>
+    <path d="M55 27h20M129 27h14" stroke="#8b6fe0" stroke-width="2.5"/>
+  </svg>
+  <h1>Kuis Flowchart</h1>
+  <p class="muted">Koding dan Kecerdasan Artifisial · Kelas X SMK</p>
+  <div class="goal"><b>Tujuan belajar:</b> kamu mampu menggambarkan algoritma dalam bentuk visual seperti flowchart, dan menjelaskan alur prosesnya secara sistematis.</div>
+  <div class="chips"><span class="chip">10 soal</span><span class="chip">Pilihan ganda</span><span class="chip">Ada penjelasan</span></div>
+  <button class="btn" id="go">Mulai kuis</button>
+</section>
+
+<section id="quiz" class="card" hidden>
+  <div class="top"><span class="count" id="cnt"></span><div class="bar" aria-hidden="true"><i id="prog"></i></div></div>
+  <div id="vis"></div>
+  <h2 id="q"></h2>
+  <div class="opts" id="opts"></div>
+  <div id="fb" aria-live="polite"></div>
+  <button class="btn" id="next" hidden></button>
+</section>
+
+<section id="end" class="card score" hidden>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <p class="muted">Skor kamu</p>
+  <div class="big" id="sc"></div>
+  <h2 id="msg"></h2>
+  <p class="muted" id="sub"></p>
+  <button class="btn" id="again">Ulangi kuis</button>
+</section>
+
+</main>
+<script>
+var S={
+ oval:'<svg viewBox="0 0 140 70" width="140"><rect x="6" y="10" width="128" height="50" rx="25" fill="#d4f5e4" stroke="#2f8f64" stroke-width="3"/></svg>',
+ rect:'<svg viewBox="0 0 140 70" width="140"><rect x="6" y="10" width="128" height="50" rx="6" fill="#d9ecff" stroke="#3a78c4" stroke-width="3"/></svg>',
+ dia:'<svg viewBox="0 0 140 80" width="140"><path d="M70 6 L134 40 L70 74 L6 40Z" fill="#ffe3d6" stroke="#c4553a" stroke-width="3"/></svg>',
+ para:'<svg viewBox="0 0 140 70" width="140"><path d="M28 10 H134 L112 60 H6Z" fill="#fff5c9" stroke="#c49a1a" stroke-width="3"/></svg>'
+};
+var Q=[
+ {t:"Apa fungsi utama flowchart dalam membuat program?",o:["Menghias tampilan aplikasi","Menggambarkan alur algoritma dalam bentuk diagram visual","Mempercepat kerja komputer","Menyimpan data pengguna"],a:1,e:"Flowchart adalah diagram yang menunjukkan langkah-langkah algoritma secara berurutan, sehingga alur proses mudah dipahami sebelum ditulis menjadi kode."},
+ {t:"Simbol di atas (bentuk oval) digunakan untuk menandai …",s:"oval",o:["Proses perhitungan","Pengambilan keputusan","Awal dan akhir flowchart (Mulai/Selesai)","Input data"],a:2,e:"Oval disebut terminator. Simbol ini dipakai untuk “Mulai” di awal dan “Selesai” di akhir flowchart."},
+ {t:"Simbol belah ketupat di atas berfungsi sebagai …",s:"dia",o:["Input atau output data","Pengambilan keputusan dengan jawaban Ya atau Tidak","Penghubung antarhalaman","Proses hitung"],a:1,e:"Belah ketupat adalah simbol keputusan. Dari simbol ini alur bercabang menjadi dua jalur, misalnya Ya dan Tidak."},
+ {t:"Simbol jajar genjang di atas dipakai untuk …",s:"para",o:["Proses hitung","Awal program","Percabangan","Input atau output (masukan dan keluaran data)"],a:3,e:"Jajar genjang menandai input (data masuk, misalnya “Masukkan nilai”) atau output (data keluar, misalnya “Cetak hasil”)."},
+ {t:"Langkah “Luas = panjang × lebar” paling tepat digambar dengan simbol …",s:"rect",o:["Persegi panjang (proses)","Oval (terminator)","Belah ketupat (keputusan)","Jajar genjang (input/output)"],a:0,e:"Persegi panjang adalah simbol proses, yaitu langkah pengolahan seperti perhitungan atau pemberian nilai pada variabel."},
+ {t:"Apa fungsi tanda panah pada flowchart?",o:["Menunjukkan arah dan urutan alur proses","Menandai awal program","Menyimpan hasil perhitungan","Sebagai hiasan saja"],a:0,e:"Panah menghubungkan simbol satu ke simbol berikutnya dan menunjukkan ke mana alur berjalan. Tanpa panah, urutan langkah jadi membingungkan."},
+ {t:"Perhatikan alur berikut. Jika pengguna memasukkan angka 7, apa yang dicetak?",f:["Mulai","Input angka","Apakah angka habis dibagi 2?","Ya → cetak “Genap”","Tidak → cetak “Ganjil”","Selesai"],o:["Genap","Ganjil","Genap dan Ganjil","Tidak ada yang dicetak"],a:1,e:"7 tidak habis dibagi 2, jadi jawaban keputusan adalah Tidak. Alur masuk ke jalur “cetak Ganjil”."},
+ {t:"Urutan yang benar untuk flowchart menghitung luas persegi panjang adalah …",o:["Mulai → Cetak luas → Hitung luas → Input p dan l → Selesai","Mulai → Input p dan l → Hitung luas → Cetak luas → Selesai","Input p dan l → Mulai → Cetak luas → Hitung luas → Selesai","Mulai → Hitung luas → Input p dan l → Selesai → Cetak luas"],a:1,e:"Data harus dimasukkan dulu, baru dihitung, lalu hasilnya ditampilkan. Alur selalu diawali Mulai dan diakhiri Selesai."},
+ {t:"Berapa jalur keluar yang umumnya dimiliki simbol keputusan (belah ketupat)?",o:["Satu jalur","Tidak ada jalur","Minimal dua jalur, misalnya Ya dan Tidak","Selalu sepuluh jalur"],a:2,e:"Keputusan menghasilkan pilihan, sehingga ada minimal dua jalur keluar yang masing-masing diberi label, misalnya Ya dan Tidak."},
+ {t:"Perhatikan alur berikut. Apa yang dicetak saat flowchart selesai?",f:["Mulai","i = 1","Apakah i ≤ 3?","Ya → cetak i, lalu i = i + 1, kembali ke pertanyaan","Tidak → Selesai"],o:["1","3","1 2 3","1 2 3 4"],a:2,e:"i bernilai 1, 2, lalu 3 dan semuanya dicetak. Saat i menjadi 4, pertanyaan i ≤ 3 dijawab Tidak, sehingga alur berhenti. Panah yang kembali ke pertanyaan membentuk perulangan."}
+];
+var $=function(i){return document.getElementById(i)};
+var n=0,score=0,locked=false;
+function show(id){["start","quiz","end"].forEach(function(x){$(x).hidden=(x!==id)});window.scrollTo(0,0)}
+function render(){
+  var d=Q[n];locked=false;
+  $("cnt").textContent="Soal "+(n+1)+" / "+Q.length;
+  $("prog").style.width=(n/Q.length*100)+"%";
+  $("vis").innerHTML=d.s?'<div class="shape" aria-hidden="true">'+S[d.s]+'</div>':"";
+  if(d.f){
+    var h='<div class="flow">';
+    d.f.forEach(function(x,i){h+=(i?'<div class="ar">↓</div>':'')+'<div>'+x+'</div>'});
+    $("vis").innerHTML+=h+'</div>';
+  }
+  $("q").textContent=d.t;
+  $("fb").innerHTML="";$("next").hidden=true;
+  var box=$("opts");box.innerHTML="";
+  d.o.forEach(function(txt,i){
+    var b=document.createElement("button");b.className="opt";b.type="button";
+    b.innerHTML='<span class="k">'+"ABCD"[i]+'</span><span></span>';
+    b.lastChild.textContent=txt;
+    b.onclick=function(){pick(i)};
+    box.appendChild(b);
+  });
+}
+function pick(i){
+  if(locked)return;locked=true;
+  var d=Q[n],bs=$("opts").children,right=(i===d.a);
+  if(right)score++;
+  for(var j=0;j<bs.length;j++){
+    bs[j].disabled=true;
+    if(j===d.a){bs[j].classList.add("ok");bs[j].firstChild.textContent="✓"}
+    else if(j===i){bs[j].classList.add("no");bs[j].firstChild.textContent="✗"}
+  }
+  $("fb").innerHTML='<div class="fb '+(right?"ok":"no")+'"><b>'+(right?"Benar! 🎉":"Belum tepat 😊")+'</b><span></span></div>';
+  $("fb").firstChild.lastChild.textContent=(right?"":"Jawaban yang benar: "+"ABCD"[d.a]+". ")+d.e;
+  var nx=$("next");nx.hidden=false;nx.textContent=(n===Q.length-1)?"Lihat skor":"Lanjut";
+  nx.focus({preventScroll:true});
+  nx.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("next").onclick=function(){
+  if(n===Q.length-1){finish()}else{n++;render();window.scrollTo(0,0)}
+};
+function finish(){
+  var pct=score*10;
+  $("sc").textContent=pct;
+  var st=pct>=90?3:pct>=70?2:pct>=50?1:0;
+  $("stars").textContent="★★★".slice(0,st)+"☆☆☆".slice(0,3-st);
+  $("msg").textContent=pct>=90?"Luar biasa! Kamu jago flowchart!":pct>=70?"Bagus! Pemahamanmu sudah kuat.":pct>=50?"Lumayan! Sedikit lagi.":"Ayo semangat, coba lagi!";
+  $("sub").textContent="Kamu menjawab benar "+score+" dari "+Q.length+" soal."+(pct<70?" Baca lagi fungsi simbol dan alur flowchart, lalu coba ulangi.":"");
+  show("end");
+}
+$("go").onclick=function(){n=0;score=0;render();show("quiz")};
+$("again").onclick=function(){n=0;score=0;render();show("quiz")};
+</script>
+</body>
+</html>
